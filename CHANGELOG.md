@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Fewer, better options
+
+- **Progress bar:** Pill (now the default) and Expressive. The Wave line, Line and Glow styles are gone, and the bar is
+  always Poweramp's plain progress bar (no more Wave and Static seekbar choices).
+- **Volume slider:** Minimal (default) and Expressive. Line, Pill and Glow are gone.
+- **Background:** Cover color (default) and Blur. Vivid and Muted are gone.
+- **Font:** Manrope is gone. **Dot-matrix font:** the "Plus artist line" choice is gone.
+- Always on now, so no longer options: the progress bar under the track info, large controls, times without
+  backgrounds, no extra skip buttons and no track info background.
+- The progress bar and volume styles are the same in every look ("Match the look" now covers the cover and font).
+- Because their choices changed, the Background, Progress bar style, Volume style, Font and Dot-matrix options start
+  again from their defaults.
+
+### Fixes
+
+- The Pill progress bar now shows how far the track has played right after Poweramp starts. Before, the fill was
+  missing until the track moved on, so a paused track showed an empty bar.
+- The Sparrow app opens the options of the look you tap (each look has its own **Options** button). Before, it always
+  opened plain Sparrow's options, so changes made there didn't show on other looks.
+
 ## 0.2.0
 
 ### Looks

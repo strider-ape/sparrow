@@ -16,11 +16,6 @@
 		<item name="com.maxmpz.audioplayer:TopMetaInfoLabel_Text">@style/Sparrow_Dot_TopMetaInfoLabel_Text</item>
 	</style>
 
-	<!-- Same, plus the artist/album line on the main screen and in lists -->
-	<style name="Sparrow_Option_DotDetailsAndLine2" parent="Sparrow_Option_DotDetails">
-		<item name="com.maxmpz.audioplayer:ItemTrackLine2_Text">@style/Sparrow_Dot_ItemTrackLine2_Text</item>
-	</style>
-
 	<style name="Sparrow_Dot_TopTrackElapsedDuration_Text" parent="com.maxmpz.audioplayer:style/TopTrackElapsedDuration_Text">
 		<item name="android:fontFamily">@font/doto</item>
 		<item name="android:textStyle">bold</item>
@@ -34,37 +29,35 @@
 		<item name="android:letterSpacing">0.08</item>
 	</style>
 
-	<style name="Sparrow_Dot_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:style/ItemTrackLine2_Text">
-		<item name="android:fontFamily">@font/doto</item>
-		<item name="android:textStyle">bold</item>
-		<item name="android:letterSpacing">0.04</item>
-	</style>
-
-	<!-- Plain seekbar group right under the track info, big controls below it.
-	     Poweramp keeps the seekbar at the bottom of the controls area and centers the play buttons in it,
-	     so bottom padding lifts the seekbar and a negative offset moves the buttons down past it. -->
-	<style name="Sparrow_Option_SeekbarTop">
-		<item name="com.maxmpz.audioplayer:TopWaveseekLayout">?sparrowTopWaveseekLayout</item>
+	<!-- Sparrow's Plain seekbar layout (a hidden option, after the seekbar option):
+	     - the seekbar right under the track info, big controls below it. Poweramp keeps the seekbar at the bottom of the
+	       controls area and centers the play buttons in it, so bottom padding lifts the seekbar and a negative offset
+	       moves the buttons down past it.
+	     - large play/pause and skip buttons, based on the Clean layout + Plain seekbar button styles, including the
+	       playing-scene variants so the size doesn't jump when playback starts
+	     - times without their pill backgrounds
+	     - no previous/next category buttons -->
+	<style name="Sparrow_Option_PlainLayout">
+		<item name="com.maxmpz.audioplayer:TopWaveseekLayout">@style/Sparrow_SeekbarTop_TopWaveseekLayout</item>
 		<item name="com.maxmpz.audioplayer:PlainSeekbar_buttons_offset">-134dp</item>
+		<item name="com.maxmpz.audioplayer:TopPlay">@style/Sparrow_Large_TopPlay</item>
+		<item name="com.maxmpz.audioplayer:TopPlay_scene_playing">@style/Sparrow_Large_TopPlay_scene_playing</item>
+		<item name="com.maxmpz.audioplayer:TopPause">@style/Sparrow_Large_TopPause</item>
+		<item name="com.maxmpz.audioplayer:TopPause_scene_playing">@style/Sparrow_Large_TopPause_scene_playing</item>
+		<item name="com.maxmpz.audioplayer:TopRw">@style/Sparrow_Large_TopRw</item>
+		<item name="com.maxmpz.audioplayer:TopRw_scene_playing">@style/Sparrow_Large_TopRw_scene_playing</item>
+		<item name="com.maxmpz.audioplayer:TopFf">@style/Sparrow_Large_TopFf</item>
+		<item name="com.maxmpz.audioplayer:TopFf_scene_playing">@style/Sparrow_Large_TopFf_scene_playing</item>
+		<item name="com.maxmpz.audioplayer:TopTrackElapsed">@style/Sparrow_Bare_TopTrackElapsed</item>
+		<item name="com.maxmpz.audioplayer:TopTrackDuration">@style/Sparrow_Bare_TopTrackDuration</item>
+		<item name="com.maxmpz.audioplayer:TopPrevCat">@style/Sparrow_Hidden_TopPrevCat</item>
+		<item name="com.maxmpz.audioplayer:TopNextCat">@style/Sparrow_Hidden_TopNextCat</item>
 	</style>
 
 	<style name="Sparrow_SeekbarTop_TopWaveseekLayout" parent="com.maxmpz.audioplayer:style/PlainSeekbar_TopWaveseekLayout">
 		<item name="android:paddingBottom">310dp</item>
 	</style>
 
-
-	<!-- Large play/pause and skip buttons. Based on the Clean layout + Plain seekbar button styles,
-	     including the playing-scene variants so the size doesn't jump when playback starts. -->
-	<style name="Sparrow_Option_LargeControls">
-		<item name="com.maxmpz.audioplayer:TopPlay">?sparrowTopPlay</item>
-		<item name="com.maxmpz.audioplayer:TopPlay_scene_playing">?sparrowTopPlayPlaying</item>
-		<item name="com.maxmpz.audioplayer:TopPause">?sparrowTopPause</item>
-		<item name="com.maxmpz.audioplayer:TopPause_scene_playing">?sparrowTopPausePlaying</item>
-		<item name="com.maxmpz.audioplayer:TopRw">?sparrowTopRw</item>
-		<item name="com.maxmpz.audioplayer:TopRw_scene_playing">?sparrowTopRwPlaying</item>
-		<item name="com.maxmpz.audioplayer:TopFf">?sparrowTopFf</item>
-		<item name="com.maxmpz.audioplayer:TopFf_scene_playing">?sparrowTopFfPlaying</item>
-	</style>
 
 	<style name="Sparrow_Large_TopPlay" parent="com.maxmpz.audioplayer:style/PlainSeekbar_Alt_TopPlay">
 		<item name="com.maxmpz.audioplayer:layout_maxWidth">88dp</item>
@@ -121,12 +114,6 @@
 		<item name="com.maxmpz.audioplayer:layout_maxHeight">72dp</item>
 		<item name="android:layout_height">72dp</item>
 		<item name="android:layout_marginLeft">20dp</item>
-	</style>
-
-	<!-- Times without the pill backgrounds (Plain seekbar styles) -->
-	<style name="Sparrow_Option_BareTimes">
-		<item name="com.maxmpz.audioplayer:TopTrackElapsed">?sparrowTopTrackElapsed</item>
-		<item name="com.maxmpz.audioplayer:TopTrackDuration">?sparrowTopTrackDuration</item>
 	</style>
 
 	<style name="Sparrow_Bare_TopTrackElapsed" parent="com.maxmpz.audioplayer:style/PlainSeekbar_TopTrackElapsedMoreButtons">
@@ -288,12 +275,7 @@
 		<item name="android:visibility">invisible</item>
 	</style>
 
-	<!-- Hides the previous/next category buttons -->
-	<style name="Sparrow_Option_NoCategoryButtons">
-		<item name="com.maxmpz.audioplayer:TopPrevCat">@style/Sparrow_Hidden_TopPrevCat</item>
-		<item name="com.maxmpz.audioplayer:TopNextCat">@style/Sparrow_Hidden_TopNextCat</item>
-	</style>
-
+	<!-- Hidden previous/next category buttons (Sparrow_Option_PlainLayout) -->
 	<style name="Sparrow_Hidden_TopPrevCat" parent="com.maxmpz.audioplayer:style/TopPrevCat">
 		<item name="android:enabled">false</item>
 		<item name="android:visibility">gone</item>
@@ -316,34 +298,7 @@
 		<item name="com.maxmpz.audioplayer:main_ff">@drawable/sparrow_ff_circle</item>
 	</style>
 
-	<!-- Seekbar: Wave and Static. Point the Plain-seekbar-only options back at Poweramp's own styles for the
-	     Clean and Full cover layouts, so those options leave the wave seekbar as Poweramp designed it. -->
-	<style name="Sparrow_Seekbar_Wave">
-		<item name="sparrowTopWaveseekLayout">@com.maxmpz.audioplayer:style/Alt_TopWaveseekLayout</item>
-		<item name="sparrowTopPlay">@com.maxmpz.audioplayer:style/Alt_TopPlay</item>
-		<item name="sparrowTopPlayPlaying">@com.maxmpz.audioplayer:style/TopPlay_scene_playing</item>
-		<item name="sparrowTopPause">@com.maxmpz.audioplayer:style/TopPause</item>
-		<item name="sparrowTopPausePlaying">@com.maxmpz.audioplayer:style/TopPause_scene_playing</item>
-		<item name="sparrowTopRw">@com.maxmpz.audioplayer:style/Alt_TopRw</item>
-		<item name="sparrowTopRwPlaying">@com.maxmpz.audioplayer:style/TopRw_scene_playing</item>
-		<item name="sparrowTopFf">@com.maxmpz.audioplayer:style/Alt_TopFf</item>
-		<item name="sparrowTopFfPlaying">@com.maxmpz.audioplayer:style/TopFf_scene_playing</item>
-		<item name="sparrowTopTrackElapsed">@com.maxmpz.audioplayer:style/TopTrackElapsed</item>
-		<item name="sparrowTopTrackDuration">@com.maxmpz.audioplayer:style/TopTrackDuration</item>
-	</style>
-	<style name="Sparrow_Seekbar_Static" parent="com.maxmpz.audioplayer:style/ActivityTheme_Whitepro_StaticSeekbar">
-		<item name="sparrowTopWaveseekLayout">@com.maxmpz.audioplayer:style/Alt_TopWaveseekLayout</item>
-		<item name="sparrowTopPlay">@com.maxmpz.audioplayer:style/Alt_TopPlay</item>
-		<item name="sparrowTopPlayPlaying">@com.maxmpz.audioplayer:style/TopPlay_scene_playing</item>
-		<item name="sparrowTopPause">@com.maxmpz.audioplayer:style/TopPause</item>
-		<item name="sparrowTopPausePlaying">@com.maxmpz.audioplayer:style/TopPause_scene_playing</item>
-		<item name="sparrowTopRw">@com.maxmpz.audioplayer:style/Alt_TopRw</item>
-		<item name="sparrowTopRwPlaying">@com.maxmpz.audioplayer:style/TopRw_scene_playing</item>
-		<item name="sparrowTopFf">@com.maxmpz.audioplayer:style/Alt_TopFf</item>
-		<item name="sparrowTopFfPlaying">@com.maxmpz.audioplayer:style/TopFf_scene_playing</item>
-		<item name="sparrowTopTrackElapsed">@com.maxmpz.audioplayer:style/TopTrackElapsed</item>
-		<item name="sparrowTopTrackDuration">@com.maxmpz.audioplayer:style/TopTrackDuration</item>
-	</style>
+
 
 	<!-- Volume styles (the Volume style option). Each draws a fill with the knob's own value color (holeStartColor...)
 	     from the left (holeColorStartPoint 0) inside sparrow_volume_hole; their backgrounds hold the speaker icons and
@@ -363,28 +318,13 @@
 		<item name="com.maxmpz.audioplayer:holeMidColor">?com.maxmpz.audioplayer:attr/colorSeekbarProgress</item>
 		<item name="com.maxmpz.audioplayer:holeEndColor">?com.maxmpz.audioplayer:attr/colorSeekbarProgress</item>
 	</style>
-	<!-- Line: a 4dp track with a thin fill and the round thumb, like the Line progress bar -->
-	<style name="Sparrow_Volume_Line" parent="Sparrow_Volume_Fill">
-		<item name="android:background">@drawable/sparrow_volume_track</item>
-		<item name="com.maxmpz.audioplayer:holeColorWidth">4dp</item>
-		<item name="com.maxmpz.audioplayer:holeColorRadius">2dp</item>
-		<item name="com.maxmpz.audioplayer:thumb">@drawable/sparrow_volume_thumb</item>
-		<item name="com.maxmpz.audioplayer:thumbHeight">18dp</item>
-	</style>
+	<!-- Minimal: a soft fill, with a dot only while dragging -->
 	<style name="Sparrow_Volume_Minimal" parent="Sparrow_Volume_Fill">
 		<item name="android:background">@drawable/sparrow_volume_bg_minimal</item>
 		<item name="com.maxmpz.audioplayer:holeColorWidth">6dp</item>
 		<item name="com.maxmpz.audioplayer:holeColorRadius">3dp</item>
 		<item name="com.maxmpz.audioplayer:thumb">@drawable/sparrow_volume_thumb_minimal</item>
 		<item name="com.maxmpz.audioplayer:thumbHeight">14dp</item>
-	</style>
-	<style name="Sparrow_Volume_Pill" parent="Sparrow_Volume_Fill">
-		<item name="android:layout_height">44dp</item>
-		<item name="android:background">@drawable/sparrow_volume_bg_pill</item>
-		<item name="com.maxmpz.audioplayer:holeColorWidth">36dp</item>
-		<item name="com.maxmpz.audioplayer:holeColorRadius">18dp</item>
-		<item name="com.maxmpz.audioplayer:thumb">@android:color/transparent</item>
-		<item name="com.maxmpz.audioplayer:thumbHeight">36dp</item>
 	</style>
 	<style name="Sparrow_Volume_Expressive" parent="Sparrow_Volume_Fill">
 		<item name="android:background">@drawable/sparrow_volume_bg_expressive</item>
@@ -393,45 +333,16 @@
 		<item name="com.maxmpz.audioplayer:thumb">@drawable/sparrow_volume_thumb_expressive</item>
 		<item name="com.maxmpz.audioplayer:thumbHeight">36dp</item>
 	</style>
-	<style name="Sparrow_Volume_Glow" parent="Sparrow_Volume_Fill">
-		<item name="android:background">@drawable/sparrow_volume_bg_glow</item>
-		<item name="com.maxmpz.audioplayer:holeColorWidth">4dp</item>
-		<item name="com.maxmpz.audioplayer:holeColorRadius">2dp</item>
-		<item name="com.maxmpz.audioplayer:holeGlowStartColor">@color/sparrow_seekbar_halo</item>
-		<item name="com.maxmpz.audioplayer:holeGlowMidColor">@color/sparrow_seekbar_halo</item>
-		<item name="com.maxmpz.audioplayer:holeGlowEndColor">@color/sparrow_seekbar_halo</item>
-		<item name="com.maxmpz.audioplayer:holeGlowWidth">12dp</item>
-		<item name="com.maxmpz.audioplayer:thumb">@drawable/sparrow_volume_thumb_glow</item>
-		<item name="com.maxmpz.audioplayer:thumbHeight">22dp</item>
-	</style>
 
 	<!-- Progress bar and Volume style options -->
-	<style name="Sparrow_Option_ProgressLine">
-		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar</item>
-	</style>
 	<style name="Sparrow_Option_ProgressPill">
 		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar_Pill</item>
 	</style>
 	<style name="Sparrow_Option_ProgressExpressive">
 		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar_Expressive</item>
 	</style>
-	<style name="Sparrow_Option_ProgressGlow">
-		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar_Glow</item>
-	</style>
-	<style name="Sparrow_Option_ProgressWave">
-		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar_Wave</item>
-	</style>
-	<style name="Sparrow_Option_VolumeLine">
-		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Line</item>
-	</style>
-	<style name="Sparrow_Option_VolumePill">
-		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Pill</item>
-	</style>
 	<style name="Sparrow_Option_VolumeExpressive">
 		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Expressive</item>
-	</style>
-	<style name="Sparrow_Option_VolumeGlow">
-		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Glow</item>
 	</style>
 	<style name="Sparrow_Option_VolumeMinimal">
 		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Minimal</item>

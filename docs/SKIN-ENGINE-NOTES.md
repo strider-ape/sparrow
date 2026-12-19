@@ -37,15 +37,17 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
   `aapt2 dump resources` output of Sparrow's APK and the Poweramp resources zip).
 - Poweramp saves each option under its `key`, with the chosen `overlapStyle`/`overlapAttr` as the value, per skin
   entry. Moving an option to another page or renaming it keeps users' choices; changing its key or values resets them.
+- **A saved value Poweramp can't find is ignored**: the option shows nothing selected and applies nothing (not its
+  default). So when a choice is removed, give the option a new key, which brings everyone back to the default.
+- **Hidden options still apply.** An option with `maxSdk="1"` isn't shown, but its `defaultValue` is applied. Sparrow
+  uses this for overlays it always wants (`seekbar_plain`, `plain_layout`, `labels_no_bg`). Give a hidden option a new
+  key, or a value saved while it was visible keeps applying.
 - Poweramp's layout overlays (alt layout, plain seekbar...) set many attributes. A base-theme override of those
   attributes is silently replaced, so **overrides of layout-specific attributes must live in an option declared after
-  the option that sets them**. Example: `Sparrow_Option_SeekbarTop` comes after the seekbar option.
-- Such overrides depend on the chosen layout and seekbar: `Sparrow_Option_LargeControls` derives from
-  `PlainSeekbar_Alt_*` styles, which squeeze the wave seekbar and hide its skip buttons. Sparrow solves this by
-  **routing**: the Plain-only options (seekbar position, control size, time backgrounds) set Poweramp's attributes to
-  `?sparrowTop*` theme attributes. The base themes point those at Sparrow's styles, and the Wave and Static seekbar
-  choices (`Sparrow_Seekbar_Wave`, `Sparrow_Seekbar_Static`) point them back at Poweramp's stock styles. Attribute
-  references resolve when views inflate, so the declaration order of the options doesn't matter for them.
+  the option that sets them**. Example: `Sparrow_Option_PlainLayout` (seekbar position, large controls, bare times, no
+  category buttons) comes after the hidden Plain seekbar option.
+- Sparrow always uses the Plain seekbar. Its large controls derive from `PlainSeekbar_Alt_*` styles, which would squeeze
+  the wave seekbar and hide its skip buttons, so the Wave and Static seekbars were dropped rather than routed around.
 - `dependency="<key>"` did **not** switch an option off when the referenced option had its empty choice (tested with
   defaults on an unverified skin), so don't rely on it.
 - The Classic layout was dropped: it overlays the title on the cover and runs the seekbar into the volume slider.
@@ -100,9 +102,12 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
 - The plain seekbar is an Android `SeekBar` (`PlainSeekbar` style), so its progress drawable, thumb and `splitTrack`
   are all skinnable. Theme colors (`colorSeekbarBg`, `colorSeekbarProgress`, `colorSeekbarThumb`) keep the Accent
   option working in every style.
-  - A `<scale>` layer keeps a rounded fill rounded; a `<clip>` layer cuts a drawing (the Wave line's vector wave).
-  - A selector around whole layer lists works as a progress drawable: the level passes through to the active list,
-    so the bar can get thicker while pressed (Pill).
+  - A `<scale>` layer keeps a rounded fill rounded; a `<clip>` layer cuts a drawing.
+  - **The progress drawable's top level must be a layer list** with `@android:id/progress`. `ProgressBar` looks for that
+    layer only in a `LayerDrawable`; otherwise it sets the level of the whole drawable, and refreshing the empty
+    secondary progress then resets it to 0. A selector around whole layer lists left the Pill bar without its fill
+    after a cold start of Poweramp until the progress next changed. To change the bar while pressed, put a selector
+    inside each layer instead (Pill: 8dp, 12dp while pressed, via insets).
   - `splitTrack` cuts the track by the thumb's full bounds, so a slim handle inside a wider transparent box leaves a gap
     (Expressive). Turn it off when the thumb is hidden, or the fill gets a hole at its end.
   - Poweramp's `PlainSeekbar` has a ripple background that draws a grey band while touched; Sparrow sets it to `@null`.
@@ -153,7 +158,7 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
   Sparrow styles that set `android:fontFamily="?sparrowFont"`. Each choice is a child style that only sets
   `sparrowFont`, so adding a font is one style and one `res/font` family. The lyrics styles read `?sparrowFont` too.
 - `sparrowFont` accepts a family name as well: the System choice sets `sans-serif` and skips the overlay.
-- Instrument Sans, Plus Jakarta Sans and Manrope are single variable font files from google/fonts; each weight is a
+- Instrument Sans and Plus Jakarta Sans are single variable font files from google/fonts; each weight is a
   `<font>` entry with `android:fontVariationSettings="'wght' N"` (API 26+, Sparrow's minimum). Inter is four static
   files.
 
@@ -180,9 +185,9 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
 - **Option defaults override a look.** Options apply on top of the look's theme, so a look can only change what the
   default choices leave alone. Defaults that would clash point at a theme attribute or apply nothing:
   - Background's default points `TopMilk` at `?sparrowBgColor`, so a look's `sparrowBgColor` decides its background.
-  - Font, Progress bar style and Volume style default to **Match the look**: `Sparrow_Option_FontLook` (the font styles
-    without a `sparrowFont`), and no overlay for the other two. A look then sets `sparrowFont`/`sparrowTitleFont`,
-    `PlainSeekbar` and `sparrowVolumeSlider`; a choice the user saved still wins.
+  - Font defaults to **Match the look**: `Sparrow_Option_FontLook` (the font styles without a `sparrowFont`). A look
+    then sets `sparrowFont`/`sparrowTitleFont`; a choice the user saved still wins. The progress bar and volume styles
+    are the same in every look (Pill and Minimal by default).
   - Attributes no option sets (play/skip drawables, `colorPlayButtonsTint`, `corners_aa_*`, `sparrowAccent`, glass colors,
     `sparrowNavGlow`, `aaEffectList`) a look sets directly. The Accent option reads `?sparrowAccent`, so Pop's white and
     Paper's red bars work with it on.
@@ -272,5 +277,4 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
 
 - Fixed dp spacing in the seekbar-position and control-size options (see the roadmap: screen-size dimens).
 - Title scaling clips long titles; don't use `Alt_ItemTrackTitle_scene_aa_scale` for a bigger title.
-- Full cover + Wave uses the Clean layout's wave container (`Alt_TopWaveseekLayout` instead of `Alt2_...`).
 - `ItemTrackLine2_Text` is shared by the main screen and every list, so a font change to the artist line applies to both.

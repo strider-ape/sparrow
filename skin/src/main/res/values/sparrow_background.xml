@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Background option: a solid color picked from the cover instead of the blurred cover.
+<!-- Background option: a solid color picked from the cover (Cover color) or the blurred cover (Blur).
      The main screen background is Poweramp's TopMilk view. Setting aaSolidColorTarget makes it fill with one color
      from the cover's Android palette (falling back to colorAABgColor when the cover has none). Blur size and level are
      then ignored; the user's saturation and brightness settings still apply.
@@ -17,15 +17,8 @@
 	<style name="Sparrow_Option_BgColor">
 		<item name="com.maxmpz.audioplayer:TopMilk">?attr/sparrowBgColor</item>
 	</style>
-	<style name="Sparrow_Option_BgVivid">
-		<item name="com.maxmpz.audioplayer:TopMilk">?attr/sparrowBgVivid</item>
-	</style>
-	<style name="Sparrow_Option_BgMuted">
-		<item name="com.maxmpz.audioplayer:TopMilk">?attr/sparrowBgMuted</item>
-	</style>
 
-	<!-- Dark skin. Vibrant and muted can be light on pale covers, so they are dimmed for white text: vibrant to 80%,
-	     muted (usually lighter) to 70%, which kept a beige cover above 4.5:1 behind the artist line.
+	<!-- Dark skin. Vibrant can be light on pale covers, so it is dimmed for white text.
 	     aaBlurIntensityMult keeps the hue; aaBlurDarken clamps channels and turns colors grey.
 
 	     Cover color is vibrant at 60%, a deep version of the cover's main color. The palette's own darkVibrant was black
@@ -34,15 +27,6 @@
 	<style name="Sparrow_Bg_DeepVibrant" parent="Sparrow_Bg">
 		<item name="com.maxmpz.audioplayer:aaSolidColorTarget">vibrant</item>
 		<item name="com.maxmpz.audioplayer:aaBlurIntensityMult">0.6</item>
-	</style>
-	<style name="Sparrow_Bg_Vibrant" parent="Sparrow_Bg">
-		<item name="com.maxmpz.audioplayer:aaSolidColorTarget">vibrant</item>
-		<item name="com.maxmpz.audioplayer:aaBlurIntensityMult">0.8</item>
-	</style>
-	<!-- darkMuted is often missing on colorful covers (the background then falls back to black), so use muted -->
-	<style name="Sparrow_Bg_Muted" parent="Sparrow_Bg">
-		<item name="com.maxmpz.audioplayer:aaSolidColorTarget">muted</item>
-		<item name="com.maxmpz.audioplayer:aaBlurIntensityMult">0.7</item>
 	</style>
 
 	<!-- Looks (values/sparrow_looks.xml) -->
@@ -80,12 +64,6 @@
 	<!-- Light skin -->
 	<style name="Sparrow_Bg_LightVibrant" parent="Sparrow_Bg">
 		<item name="com.maxmpz.audioplayer:aaSolidColorTarget">lightVibrant</item>
-	</style>
-	<style name="Sparrow_Bg_LightVibrantVivid" parent="Sparrow_Bg_LightVibrant">
-		<item name="com.maxmpz.audioplayer:aaBlurSaturationMult">1.5</item>
-	</style>
-	<style name="Sparrow_Bg_LightMuted" parent="Sparrow_Bg">
-		<item name="com.maxmpz.audioplayer:aaSolidColorTarget">lightMuted</item>
 	</style>
 
 </resources>

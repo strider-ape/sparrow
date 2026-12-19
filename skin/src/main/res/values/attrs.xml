@@ -30,11 +30,9 @@
 	<attr name="sparrowCatCircle" format="color" />
 	<attr name="sparrowCatIcon" format="color" />
 
-	<!-- Background option: the main screen background style (TopMilk) for each color choice.
+	<!-- Background option: the main screen background style (TopMilk) for the Cover color choice.
 	     Dark themes point at dark palette colors (white text stays readable), light themes at light ones. -->
 	<attr name="sparrowBgColor" format="reference" />
-	<attr name="sparrowBgVivid" format="reference" />
-	<attr name="sparrowBgMuted" format="reference" />
 	<!-- Optional layout drawn over the background and under everything else on the player screen (looks use it for
 	     gradients). @null means none. -->
 	<attr name="sparrowBgOverlay" format="reference" />
@@ -43,21 +41,6 @@
 	     sparrowBlendedStyle the Blended style for this theme (an empty one where Blended doesn't apply) -->
 	<attr name="sparrowCoverStyle" format="reference" />
 	<attr name="sparrowBlendedStyle" format="reference" />
-
-	<!-- Styles behind the Plain-seekbar-only options (Seekbar position, Control size, Time backgrounds). The base themes
-	     point them at Sparrow's styles; the Wave and Static seekbar choices point them back at Poweramp's own, so those
-	     options can't distort the wave seekbar. -->
-	<attr name="sparrowTopWaveseekLayout" format="reference" />
-	<attr name="sparrowTopPlay" format="reference" />
-	<attr name="sparrowTopPlayPlaying" format="reference" />
-	<attr name="sparrowTopPause" format="reference" />
-	<attr name="sparrowTopPausePlaying" format="reference" />
-	<attr name="sparrowTopRw" format="reference" />
-	<attr name="sparrowTopRwPlaying" format="reference" />
-	<attr name="sparrowTopFf" format="reference" />
-	<attr name="sparrowTopFfPlaying" format="reference" />
-	<attr name="sparrowTopTrackElapsed" format="reference" />
-	<attr name="sparrowTopTrackDuration" format="reference" />
 
 	<!-- Optional layouts included into Poweramp's TopContainer_extraLayout slot (see layout/sparrow_extralayout_includes.xml).
 	     @null means nothing is included. -->

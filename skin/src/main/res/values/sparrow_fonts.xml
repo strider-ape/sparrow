@@ -76,9 +76,6 @@
 	<style name="Sparrow_Option_FontPlusJakartaSans" parent="Sparrow_Option_Font">
 		<item name="sparrowFont">@font/plus_jakarta_sans</item>
 	</style>
-	<style name="Sparrow_Option_FontManrope" parent="Sparrow_Option_Font">
-		<item name="sparrowFont">@font/manrope</item>
-	</style>
 	<style name="Sparrow_Option_FontInter" parent="Sparrow_Option_Font">
 		<item name="sparrowFont">@font/inter</item>
 	</style>

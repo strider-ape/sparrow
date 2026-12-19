@@ -31,9 +31,9 @@
 	<string name="page_cover">Cover and track info</string>
 	<string name="page_cover_summary">Layout, alignment and buttons around the cover</string>
 	<string name="page_progress">Progress bar</string>
-	<string name="page_progress_summary">Seekbar type, style and position</string>
+	<string name="page_progress_summary">Pill or Expressive</string>
 	<string name="page_controls">Playback buttons</string>
-	<string name="page_controls_summary">Size, backgrounds and extra skip buttons</string>
+	<string name="page_controls_summary">Circles behind the controls</string>
 	<string name="page_volume">Volume slider</string>
 	<string name="page_volume_summary">Show it on the player and pick a style</string>
 	<string name="page_navbar">Nav bar and icons</string>
@@ -42,7 +42,6 @@
 	<string name="page_fonts_summary">Typeface and dot-matrix details</string>
 	<string name="page_lyrics">Lyrics</string>
 	<string name="page_lyrics_summary">How synced lyrics look</string>
-	<string name="msg_plain_only">Style, position and time backgrounds apply to the Plain seekbar.</string>
 	<string name="msg_per_skin_title">Each look has its own options</string>
 	<string name="msg_per_skin">Sparrow, Sparrow Light and every look are separate skins in Poweramp, so choices made here apply to this one only.</string>
 
@@ -64,10 +63,6 @@
 	<string name="opt_bg_blur_summary">The cover, softly blurred</string>
 	<string name="opt_bg_color">Cover color</string>
 	<string name="opt_bg_color_summary">A rich color from the cover, deep in dark mode and soft in light mode</string>
-	<string name="opt_bg_vivid">Vivid</string>
-	<string name="opt_bg_vivid_summary">The cover\'s boldest color</string>
-	<string name="opt_bg_muted">Muted</string>
-	<string name="opt_bg_muted_summary">A calm, dusty color from the cover</string>
 	<string name="opt_lyrics_spotlight">Spotlight</string>
 	<string name="opt_lyrics_spotlight_summary">Big bold lines on the left, the current one bright</string>
 	<string name="opt_lyrics_centered">Centered zoom</string>
@@ -85,17 +80,10 @@
 	<string name="opt_shown">Shown</string>
 	<string name="opt_hidden">Hidden</string>
 	<string name="opt_seekbar">Seekbar</string>
-	<string name="opt_seekbar_wave">Wave</string>
-	<string name="opt_seekbar_static">Static</string>
 	<string name="opt_seekbar_plain">Plain</string>
-	<string name="opt_category_buttons">Extra skip buttons</string>
-	<string name="opt_category_buttons_summary">Previous and next category, beside rewind and forward</string>
-	<string name="opt_seekbar_position">Position</string>
-	<string name="opt_plain_only_summary">With the Plain seekbar</string>
-	<string name="opt_bottom">Bottom</string>
-	<string name="opt_under_track_info">Under track info</string>
-	<string name="opt_control_size">Size</string>
-	<string name="opt_time_bg">Time backgrounds</string>
+	<!-- Hidden option (xml/sparrow_options.xml) -->
+	<string name="opt_plain_layout">Plain seekbar layout</string>
+	<string name="opt_on">On</string>
 	<string name="opt_volume_slider">Volume slider</string>
 	<string name="opt_quick_buttons">Quick buttons</string>
 	<string name="opt_quick_buttons_summary">Visualizer, sleep timer, repeat and shuffle under the track info</string>
@@ -103,24 +91,13 @@
 	<string name="opt_more_button_summary">Track menu next to the title (Clean layout)</string>
 	<string name="opt_by_title">By the title</string>
 	<string name="volume">Volume</string>
-	<string name="opt_style_wave">Wave line</string>
-	<string name="opt_style_line">Line</string>
 	<string name="opt_style_pill">Pill</string>
 	<string name="opt_style_expressive">Expressive</string>
-	<string name="opt_style_glow">Glow</string>
 	<string name="opt_style_minimal">Minimal</string>
-	<string name="opt_progress_wave_summary">The played part is a gentle wave</string>
-	<string name="opt_progress_line_summary">Thin line with a round thumb</string>
 	<string name="opt_progress_pill_summary">Thick soft bar, thumb only while touched</string>
 	<string name="opt_progress_expressive_summary">Tall track with a slim handle</string>
-	<string name="opt_progress_glow_summary">Thin line with a soft halo</string>
 	<string name="opt_volume_minimal_summary">Fill only, a dot while you drag</string>
-	<string name="opt_volume_line_summary">Thin line with a round thumb</string>
-	<string name="opt_volume_pill_summary">A big pill that fills from the left</string>
 	<string name="opt_volume_expressive_summary">Tall track with a slim handle</string>
-	<string name="opt_volume_glow_summary">Thin line with a soft halo</string>
-	<string name="opt_normal">Normal</string>
-	<string name="opt_large">Large</string>
 	<string name="opt_cover_buttons">Buttons on cover</string>
 	<string name="opt_cover_buttons_summary">Like, lyrics and menu buttons over the cover art</string>
 	<string name="opt_navbar_style">Nav bar</string>
@@ -139,8 +116,6 @@
 	<string name="opt_font_instrument_sans_summary">Slightly condensed, editorial and sharp</string>
 	<string name="opt_font_plus_jakarta_sans">Plus Jakarta Sans</string>
 	<string name="opt_font_plus_jakarta_sans_summary">Elegant and softly rounded</string>
-	<string name="opt_font_manrope">Manrope</string>
-	<string name="opt_font_manrope_summary">Geometric and friendly, wide open letters</string>
 	<string name="opt_font_inter">Inter</string>
 	<string name="opt_font_inter_summary">Neutral and very readable</string>
 	<string name="opt_font_system">System</string>
@@ -149,7 +124,6 @@
 	<string name="opt_dot_font_summary">Digital display style for track details</string>
 	<string name="opt_off">Off</string>
 	<string name="opt_dot_details">Times and format</string>
-	<string name="opt_dot_details_line2">Plus artist line</string>
 
 	<!-- Info screen -->
 	<string name="status_ready">A minimal, sleek, modern skin for Poweramp</string>

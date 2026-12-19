@@ -3,8 +3,8 @@
      Sparrow app. Picking a skin works for unverified skins too, unlike skin options, which Poweramp ignores until the
      skin is verified.
      The Background option's default overlay points TopMilk at ?sparrowBgColor, so a look's sparrowBgColor decides its
-     background. The Font, Progress bar style and Volume style options default to "Match the look", so a look can also set
-     sparrowFont/sparrowTitleFont, PlainSeekbar and sparrowVolumeSlider. Other attributes the options don't touch
+     background. The Cover and Font options default to "Match the look", so a look can also set sparrowCoverStyle and
+     sparrowFont/sparrowTitleFont. Other attributes the options don't touch
      (controls, corners, colors, nav bar) a look can set directly. -->
 <resources>
 
@@ -30,7 +30,7 @@
 		<item name="sparrowBgOverlayDrawable">@drawable/sparrow_bg_aurora</item>
 	</style>
 
-	<!-- Pop: the cover's color at full strength with soft bubbles, a big round cover, chunky Pill bars, Plus Jakarta Sans
+	<!-- Pop: the cover's color at full strength with soft bubbles, a big round cover, white bars, Plus Jakarta Sans
 	     and play/pause in a white circle. Keeps the SparrowVivid name (it replaced Vivid): Poweramp remembers the
 	     selected skin by this style's id, so Vivid users move to Pop. -->
 	<style name="SparrowVivid" parent="Sparrow">
@@ -38,8 +38,6 @@
 		<item name="sparrowBgOverlay">@layout/merge_sparrow_bg_overlay</item>
 		<item name="sparrowBgOverlayDrawable">@drawable/sparrow_bg_pop</item>
 		<item name="sparrowFont">@font/plus_jakarta_sans</item>
-		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar_Pill</item>
-		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Pill</item>
 		<!-- White bars and thumbs on the colored background (the Accent option uses sparrowAccent) -->
 		<item name="sparrowAccent">#ffffff</item>
 		<item name="com.maxmpz.audioplayer:colorSeekbarBg">#5cffffff</item>
@@ -62,7 +60,7 @@
 		<item name="sparrowNavGlow">#73ffffff</item>
 	</style>
 
-	<!-- Paper: cream paper, a sharp square cover, a big serif title (Instrument Serif), thin Line bars, ink-black controls,
+	<!-- Paper: cream paper, a sharp square cover, a big serif title (Instrument Serif), ink-black controls,
 	     an editorial red accent and an opaque paper nav bar. Light, so it builds on SparrowLight. Keeps the SparrowMuted
 	     name (it replaced Muted) for the same reason as Pop. -->
 	<style name="SparrowMuted" parent="SparrowLight">
@@ -70,8 +68,6 @@
 		<item name="sparrowTitleFont">@font/instrument_serif</item>
 		<!-- The serif is narrower than Instrument Sans, so the title gets a larger scale (Sparrow: 1.4). Long titles marquee. -->
 		<item name="com.maxmpz.audioplayer:Alt_ItemTrackTitle_scene_aa_scale">1.8</item>
-		<item name="com.maxmpz.audioplayer:PlainSeekbar">@style/Sparrow_PlainSeekbar</item>
-		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Line</item>
 		<item name="sparrowAccent">#c8372d</item>
 		<item name="com.maxmpz.audioplayer:colorSeekbarBg">#24000000</item>
 		<item name="com.maxmpz.audioplayer:colorPlayButtonsTint">#161616</item>

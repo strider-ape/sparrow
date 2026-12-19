@@ -22,8 +22,8 @@ gallery. Looks work right away, even before the skin is verified.
 | Look | Style |
 |---|---|
 | Sparrow | A deep color from the cover |
-| Sparrow Pop | The cover's color at full strength with soft bubbles, a big round cover, chunky Pill bars, Plus Jakarta Sans and play/pause in a white circle |
-| Sparrow Paper | Cream paper, a sharp square cover, a big Instrument Serif title, thin lines, ink-black controls and a red accent |
+| Sparrow Pop | The cover's color at full strength with soft bubbles, a big round cover, white bars, Plus Jakarta Sans and play/pause in a white circle |
+| Sparrow Paper | Cream paper, a sharp square cover, a big Instrument Serif title, ink-black controls and a red accent |
 | Sparrow Gradient | The cover's color as a glowing gradient: light at the top, deep at the bottom |
 | Sparrow Aurora | The cover's color with soft glows in your wallpaper's tones |
 | Sparrow Blend | The cover fills the top edge-to-edge and melts into its own blur (Poweramp's Blended, portrait) |
@@ -38,35 +38,32 @@ the bottom of the player (its Background Gradient setting); turn that off for Po
 
 Sparrow's options are in Poweramp's skin settings, on one page per part of the player, with small previews for the
 progress bar, volume and lyrics styles. They take effect once the skin is verified; until then Poweramp uses the
-defaults, marked in bold. "Match the look" lets each look pick its own cover, font, progress bar and volume style. Each look
+defaults, marked in bold. "Match the look" lets each look pick its own cover and font. Each look
 keeps its own options, as Poweramp saves them per skin, so change them on the look you use: its **Options** button in the
 Sparrow app, or its Skin Settings in Poweramp's skin list.
 
 | Page | Option | Choices |
 |---|---|---|
-| Colors | Background | Blur, **Cover color** (a rich color from the cover), Vivid, Muted |
+| Colors | Background | **Cover color** (a rich color from the cover), Blur |
 | | Accent color (Android 12+) | Off, **Wallpaper** |
 | Cover and track info | Layout | **Clean** (cover on top, track info below), Full cover |
 | | Cover | **Match the look** (Blend: Blended, others: Card), Card, Blended (edge-to-edge, fading into its own blur; dark looks, portrait, Poweramp build 1035+) |
 | | Track info alignment | **Left**, Centered |
-| | Track info background | Shown, **Hidden** |
 | | Buttons on cover (rating, lyrics, menu) | Shown, **Hidden** |
 | | More button (Clean layout) | Hidden, **By the title** |
 | | Quick buttons (visualizer, timer, repeat, shuffle) | Shown, **Hidden** |
-| Progress bar | Seekbar | Wave, Static, **Plain** (the Plain-only options leave Wave and Static as Poweramp designed them) |
-| | Style (Plain seekbar) | **Match the look** (Sparrow: Wave line), Wave line, Line, Pill, Expressive, Glow |
-| | Position (Plain seekbar) | Bottom, **Under track info** |
-| | Time backgrounds (Plain seekbar) | Shown, **Hidden** |
-| Playback buttons | Size (Plain seekbar) | Normal, **Large** |
-| | Backgrounds | Shown (circles behind the controls), **Hidden** |
-| | Extra skip buttons | Shown, **Hidden** |
+| Progress bar | Style | **Pill** (a thick soft bar, thumb only while touched), Expressive (a tall track with a slim handle) |
+| Playback buttons | Backgrounds | Shown (circles behind the controls), **Hidden** |
 | Volume slider | Volume slider | Hidden, **Shown** |
-| | Style | **Match the look** (Sparrow: Minimal), Minimal, Line, Pill, Expressive, Glow |
+| | Style | **Minimal**, Expressive |
 | Nav bar and icons | Nav bar | Solid, **Glass** (wallpaper-tinted floating pill on every screen, glow behind the current tab) |
 | | Icons (nav bar, Library) | Poweramp, **Phosphor** |
-| Fonts | Font | **Match the look** (Sparrow: Instrument Sans), Instrument Sans, Plus Jakarta Sans, Manrope, Inter, System |
-| | Dot-matrix font | **Off**, Times and format, Plus artist line |
+| Fonts | Font | **Match the look** (Sparrow: Instrument Sans), Instrument Sans, Plus Jakarta Sans, Inter, System |
+| | Dot-matrix font | **Off**, Times and format |
 | Lyrics | Style | **Spotlight** (big bold lines on the left), Centered zoom, Accent glow, Calm |
+
+Always on: Poweramp's plain progress bar right under the track info, large controls below it, and the times and
+track info without backgrounds.
 
 ## Requirements
 
@@ -143,6 +140,6 @@ Sparrow is free software, licensed under the [GNU General Public License v3.0](L
 
 Icons are from [Phosphor](https://phosphoricons.com) (MIT, [licenses/LICENSE-Phosphor.txt](licenses/LICENSE-Phosphor.txt)).
 
-The [Instrument Sans](https://github.com/Instrument/instrument-sans), [Instrument Serif](https://github.com/Instrument/instrument-serif), [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), [Manrope](https://github.com/googlefonts/manrope), [Inter](https://github.com/rsms/inter) and [Doto](https://github.com/oliverlalan/Doto) fonts are bundled under the SIL Open Font License 1.1 (see the `licenses/OFL-*.txt` files).
+The [Instrument Sans](https://github.com/Instrument/instrument-sans), [Instrument Serif](https://github.com/Instrument/instrument-serif), [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), [Inter](https://github.com/rsms/inter) and [Doto](https://github.com/oliverlalan/Doto) fonts are bundled under the SIL Open Font License 1.1 (see the `licenses/OFL-*.txt` files).
 
 The build setup follows the official Poweramp skin sample (Apache License 2.0). Poweramp and its resources belong to their owners; Sparrow is an independent project and isn't affiliated with Poweramp.

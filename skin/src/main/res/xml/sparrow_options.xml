@@ -9,12 +9,17 @@
        seekbar position, control size and extra skip buttons
      - cover before track info alignment, buttons on cover and more button
      - track info alignment before buttons on cover and more button; buttons on cover before more button
-     - seekbar before seekbar position, time backgrounds, control size and extra skip buttons
+     - seekbar before the Plain seekbar layout
      - accent before nav bar (the glass icon colors win)
      - font before dot-matrix font
      Keys and option values are what Poweramp saves, so keep them when moving options around.
-     Cover, font, progress bar style and volume style default to "Match the look", so each look (values/sparrow_looks.xml) can
-     pick its own; a choice the user saved still wins. -->
+     Hidden options (maxSdk="1") aren't shown but still apply their default: they switch on overlays Sparrow always
+     wants. Their keys are new, so a value saved when they were visible no longer applies.
+     When a choice is removed, give the option a new key: Poweramp ignores a saved value it can't find, which leaves the
+     option with nothing selected and nothing applied (bg, progress_bar, volume_bar, typeface and dot_matrix were renamed
+     for this).
+     Cover and font default to "Match the look", so each look (values/sparrow_looks.xml) can pick its own; a choice the
+     user saved still wins. -->
 <category name="@string/opt_cat_customize">
 
 	<page
@@ -24,7 +29,7 @@
 		iconTint="default"
 	>
 		<radio
-			key="background"
+			key="bg"
 			name="@string/opt_background"
 			defaultValue="@style/Sparrow_Option_BgColor"
 		>
@@ -37,16 +42,6 @@
 				name="@string/opt_bg_color"
 				summary="@string/opt_bg_color_summary"
 				overlapStyle="@style/Sparrow_Option_BgColor"
-			/>
-			<option
-				name="@string/opt_bg_vivid"
-				summary="@string/opt_bg_vivid_summary"
-				overlapStyle="@style/Sparrow_Option_BgVivid"
-			/>
-			<option
-				name="@string/opt_bg_muted"
-				summary="@string/opt_bg_muted_summary"
-				overlapStyle="@style/Sparrow_Option_BgMuted"
 			/>
 		</radio>
 
@@ -129,15 +124,13 @@
 			/>
 		</multiSwitch>
 
+		<!-- Hidden: no background behind the track info -->
 		<multiSwitch
-			key="labels_bg"
+			key="labels_no_bg"
 			name="@string/opt_labels_bg"
+			maxSdk="1"
 			defaultValue="@com.maxmpz.audioplayer:attr/overlap_track_labels_no_bg"
 		>
-			<option
-				name="@string/opt_shown"
-				overlapAttr=""
-			/>
 			<option
 				name="@string/opt_hidden"
 				overlapAttr="@com.maxmpz.audioplayer:attr/overlap_track_labels_no_bg"
@@ -201,53 +194,24 @@
 		icon="@drawable/sparrow_page_progress"
 		iconTint="default"
 	>
-		<!-- Wave and Static reset the styles that the Plain-seekbar-only options point at -->
+		<!-- Hidden: always Poweramp's Plain seekbar, which the progress bar styles draw -->
 		<multiSwitch
-			key="seekbar"
+			key="seekbar_plain"
 			name="@string/opt_seekbar"
+			maxSdk="1"
 			defaultValue="@com.maxmpz.audioplayer:attr/overlap_plain_seekbar"
 		>
-			<option
-				name="@string/opt_seekbar_wave"
-				overlapStyle="@style/Sparrow_Seekbar_Wave"
-			/>
-			<option
-				name="@string/opt_seekbar_static"
-				overlapStyle="@style/Sparrow_Seekbar_Static"
-			/>
 			<option
 				name="@string/opt_seekbar_plain"
 				overlapAttr="@com.maxmpz.audioplayer:attr/overlap_plain_seekbar"
 			/>
 		</multiSwitch>
 
-		<msg
-			smallLine1="@string/msg_plain_only"
-		/>
-
-		<!-- Match the look: no overlay, so the look's theme decides PlainSeekbar -->
 		<radio
-			key="progress_style"
+			key="progress_bar"
 			name="@string/opt_style"
-			defaultValue=""
+			defaultValue="@style/Sparrow_Option_ProgressPill"
 		>
-			<option
-				name="@string/opt_match_look"
-				summary="@string/opt_match_look_summary"
-				overlapStyle=""
-			/>
-			<option
-				name="@string/opt_style_wave"
-				summary="@string/opt_progress_wave_summary"
-				overlapStyle="@style/Sparrow_Option_ProgressWave"
-				icon="@drawable/sparrow_opt_progress_wave"
-			/>
-			<option
-				name="@string/opt_style_line"
-				summary="@string/opt_progress_line_summary"
-				overlapStyle="@style/Sparrow_Option_ProgressLine"
-				icon="@drawable/sparrow_opt_progress_line"
-			/>
 			<option
 				name="@string/opt_style_pill"
 				summary="@string/opt_progress_pill_summary"
@@ -260,68 +224,30 @@
 				overlapStyle="@style/Sparrow_Option_ProgressExpressive"
 				icon="@drawable/sparrow_opt_progress_expressive"
 			/>
-			<option
-				name="@string/opt_style_glow"
-				summary="@string/opt_progress_glow_summary"
-				overlapStyle="@style/Sparrow_Option_ProgressGlow"
-				icon="@drawable/sparrow_opt_progress_glow"
-			/>
 		</radio>
 
+		<!-- Hidden, after the seekbar: progress bar under the track info, large controls, times without backgrounds and
+		     no extra skip buttons. Overrides the button styles the Plain seekbar sets. -->
 		<multiSwitch
-			key="seekbar_position"
-			name="@string/opt_seekbar_position"
-			defaultValue="@style/Sparrow_Option_SeekbarTop"
+			key="plain_layout"
+			name="@string/opt_plain_layout"
+			maxSdk="1"
+			defaultValue="@style/Sparrow_Option_PlainLayout"
 		>
 			<option
-				name="@string/opt_bottom"
-				overlapStyle=""
-			/>
-			<option
-				name="@string/opt_under_track_info"
-				overlapStyle="@style/Sparrow_Option_SeekbarTop"
-			/>
-		</multiSwitch>
-
-		<multiSwitch
-			key="time_bg"
-			name="@string/opt_time_bg"
-			defaultValue="@style/Sparrow_Option_BareTimes"
-		>
-			<option
-				name="@string/opt_shown"
-				overlapStyle=""
-			/>
-			<option
-				name="@string/opt_hidden"
-				overlapStyle="@style/Sparrow_Option_BareTimes"
+				name="@string/opt_on"
+				overlapStyle="@style/Sparrow_Option_PlainLayout"
 			/>
 		</multiSwitch>
 	</page>
 
-	<!-- After the progress bar page: these override the button styles that the seekbar option sets -->
+	<!-- After the progress bar page: button backgrounds override the play and skip drawables -->
 	<page
 		name="@string/page_controls"
 		summary="@string/page_controls_summary"
 		icon="@drawable/sparrow_page_controls"
 		iconTint="default"
 	>
-		<multiSwitch
-			key="control_size"
-			name="@string/opt_control_size"
-			summary="@string/opt_plain_only_summary"
-			defaultValue="@style/Sparrow_Option_LargeControls"
-		>
-			<option
-				name="@string/opt_normal"
-				overlapStyle=""
-			/>
-			<option
-				name="@string/opt_large"
-				overlapStyle="@style/Sparrow_Option_LargeControls"
-			/>
-		</multiSwitch>
-
 		<multiSwitch
 			key="player_buttons_bg"
 			name="@string/opt_buttons_bg"
@@ -339,21 +265,6 @@
 			/>
 		</multiSwitch>
 
-		<multiSwitch
-			key="category_buttons"
-			name="@string/opt_category_buttons"
-			summary="@string/opt_category_buttons_summary"
-			defaultValue="@style/Sparrow_Option_NoCategoryButtons"
-		>
-			<option
-				name="@string/opt_shown"
-				overlapStyle=""
-			/>
-			<option
-				name="@string/opt_hidden"
-				overlapStyle="@style/Sparrow_Option_NoCategoryButtons"
-			/>
-		</multiSwitch>
 	</page>
 
 	<page
@@ -377,17 +288,11 @@
 			/>
 		</multiSwitch>
 
-		<!-- Match the look: no overlay, so the look's theme decides sparrowVolumeSlider -->
 		<radio
-			key="volume_style"
+			key="volume_bar"
 			name="@string/opt_style"
-			defaultValue=""
+			defaultValue="@style/Sparrow_Option_VolumeMinimal"
 		>
-			<option
-				name="@string/opt_match_look"
-				summary="@string/opt_match_look_summary"
-				overlapStyle=""
-			/>
 			<option
 				name="@string/opt_style_minimal"
 				summary="@string/opt_volume_minimal_summary"
@@ -395,28 +300,10 @@
 				icon="@drawable/sparrow_opt_volume_minimal"
 			/>
 			<option
-				name="@string/opt_style_line"
-				summary="@string/opt_volume_line_summary"
-				overlapStyle="@style/Sparrow_Option_VolumeLine"
-				icon="@drawable/sparrow_opt_volume_line"
-			/>
-			<option
-				name="@string/opt_style_pill"
-				summary="@string/opt_volume_pill_summary"
-				overlapStyle="@style/Sparrow_Option_VolumePill"
-				icon="@drawable/sparrow_opt_volume_pill"
-			/>
-			<option
 				name="@string/opt_style_expressive"
 				summary="@string/opt_volume_expressive_summary"
 				overlapStyle="@style/Sparrow_Option_VolumeExpressive"
 				icon="@drawable/sparrow_opt_volume_expressive"
-			/>
-			<option
-				name="@string/opt_style_glow"
-				summary="@string/opt_volume_glow_summary"
-				overlapStyle="@style/Sparrow_Option_VolumeGlow"
-				icon="@drawable/sparrow_opt_volume_glow"
 			/>
 		</radio>
 	</page>
@@ -469,7 +356,7 @@
 	>
 		<!-- Before the dot-matrix option, which overrides the times and format text -->
 		<radio
-			key="font"
+			key="typeface"
 			name="@string/opt_font"
 			defaultValue="@style/Sparrow_Option_FontLook"
 		>
@@ -489,11 +376,6 @@
 				overlapStyle="@style/Sparrow_Option_FontPlusJakartaSans"
 			/>
 			<option
-				name="@string/opt_font_manrope"
-				summary="@string/opt_font_manrope_summary"
-				overlapStyle="@style/Sparrow_Option_FontManrope"
-			/>
-			<option
 				name="@string/opt_font_inter"
 				summary="@string/opt_font_inter_summary"
 				overlapStyle="@style/Sparrow_Option_FontInter"
@@ -506,7 +388,7 @@
 		</radio>
 
 		<multiSwitch
-			key="dot_font"
+			key="dot_matrix"
 			name="@string/opt_dot_font"
 			summary="@string/opt_dot_font_summary"
 			defaultValue=""
@@ -518,10 +400,6 @@
 			<option
 				name="@string/opt_dot_details"
 				overlapStyle="@style/Sparrow_Option_DotDetails"
-			/>
-			<option
-				name="@string/opt_dot_details_line2"
-				overlapStyle="@style/Sparrow_Option_DotDetailsAndLine2"
 			/>
 		</multiSwitch>
 	</page>

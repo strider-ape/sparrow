@@ -31,7 +31,7 @@ Effort: **S** = an hour or two, **M** = a session, **L** = several sessions.
 | Item | Why | How | Effort |
 |---|---|---|---|
 | ~~**Wallpaper accent (Android 12+)**~~ | Done: Accent color option (`Sparrow_Option_Accent`, `values-v31/colors.xml`) | Possible follow-up: tint the more button ring and the dot-matrix format line | S |
-| ~~**Cover-tinted background color**~~ | Done: Background option (Blur, Cover color, Vivid, Muted) in `values/sparrow_background.xml` | Possible follow-up: the same colors on list screens through `aaEffectList`, which has its own `aaSolidColorTarget` | S |
+| ~~**Cover-tinted background color**~~ | Done: Background option (Cover color, Blur) in `values/sparrow_background.xml` | Possible follow-up: the same colors on list screens through `aaEffectList`, which has its own `aaSolidColorTarget` | S |
 | **Accent color picker** | Users who want a fixed brand color | A `radio` option with 6-8 swatches (labels can use HTML color spans, see the SDK readme) that overlays seekbar/thumb colors | S |
 | ~~**True black (AMOLED) dark mode**~~ | Done: the Onyx look | Possible follow-up: black nav bar glass for Onyx | S |
 | **Better Sparrow Light** | Light mode uses Poweramp's grey `#d9d9d9` list background, and on Now Playing its dark controls and text were seen over a dark blurred cover background (unreadable). The dark bottom fade is now countered by a white fade (`drawable/sparrow_bg_light_fade`); lists still use the grey background | Set the light theme backgrounds to near-white (`#f7f7f8`), check the light blur settings (`aaBlurLighten`, `aaBlurPinLight` in the light `MilkViewEffect` styles) so Now Playing gets a light background, and recheck contrast of every element | M |
@@ -71,6 +71,6 @@ Effort: **S** = an hour or two, **M** = a session, **L** = several sessions.
 |---|---|---|---|
 | ~~**v0.2.0 release**~~ | Done | | S |
 | ~~**README screenshots**~~ | Done: `docs/screenshots/` | Retake when the looks change | S |
-| **Option combination checks** | Several options assume the Clean layout + Plain seekbar | Script that builds variants with different defaults and captures screenshots of each | M |
+| **Option combination checks** | Several options assume the Clean layout | Script that builds variants with different defaults and captures screenshots of each | M |
 | **Shorter-screen test** | Catch crowding before users do | `adb shell wm size 1080x2000` (reset with `wm size reset`), screenshot, compare | S |
 | ~~**Changelog**~~ | Done: `CHANGELOG.md` | Add a section per release | S |
