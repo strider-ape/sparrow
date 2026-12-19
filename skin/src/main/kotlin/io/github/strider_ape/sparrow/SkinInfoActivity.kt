@@ -20,6 +20,7 @@ private const val POWERAMP_PACKAGE = "com.maxmpz.audioplayer"
 private const val EXTRA_APPLY = "apply"
 private const val EXTRA_LIGHT = "light"
 private const val EXTRA_STYLE = "style"
+private const val OPTIONS_TAG = "options"
 
 /** A Sparrow look: one skin entry in xml/skins.xml, with swatch colors that hint at its background. */
 private class Look(val style: Int, val name: Int, val description: Int, vararg val swatch: Int)
@@ -42,7 +43,7 @@ private val LOOKS = listOf(
     Look(R.style.SparrowLight, R.string.look_light, R.string.look_light_description, 0xFFF6E9C8.toInt(), 0xFFE2D6B8.toInt()),
 )
 
-/** Launcher screen: applies one of Sparrow's looks in Poweramp, or opens Sparrow's skin options. */
+/** Launcher screen: applies one of Sparrow's looks in Poweramp, or opens a look's skin options. */
 class SkinInfoActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,7 +52,6 @@ class SkinInfoActivity : Activity() {
 
         val looks = findViewById<LinearLayout>(R.id.looks)
         LOOKS.forEach { looks.addView(lookCard(it)) }
-        findViewById<View>(R.id.settings_button).setOnClickListener { openSkinSettings() }
 
         // Used by scripts/run-on-phone.sh: applying from here reloads the skin even while Poweramp is open
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_APPLY, false) && isPowerampInstalled()) {
@@ -70,15 +70,19 @@ class SkinInfoActivity : Activity() {
         findViewById<TextView>(R.id.status).setText(
             if (installed) R.string.status_ready else R.string.status_no_poweramp
         )
-        findViewById<View>(R.id.settings_button).isEnabled = installed
         val looks = findViewById<LinearLayout>(R.id.looks)
-        for (i in 0 until looks.childCount) looks.getChildAt(i).isEnabled = installed
+        for (i in 0 until looks.childCount) {
+            val card = looks.getChildAt(i)
+            card.isEnabled = installed
+            card.findViewWithTag<View>(OPTIONS_TAG)?.isEnabled = installed
+        }
     }
 
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics).toInt()
 
-    /** One row of the gallery: a swatch, the look's name and description. Tapping it applies the look. */
+    /** One row of the gallery: a swatch, the look's name and description, and an Options button. Tapping the row
+     *  applies the look; Options opens that look's own skin options (Poweramp keeps options per skin entry). */
     private fun lookCard(look: Look): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -124,6 +128,23 @@ class SkinInfoActivity : Activity() {
         })
         card.addView(texts)
         card.contentDescription = getString(look.name)
+
+        card.addView(TextView(this).apply {
+            tag = OPTIONS_TAG
+            setText(R.string.look_options)
+            setTextColor(getColor(R.color.info_text))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            typeface = font
+            gravity = Gravity.CENTER
+            minHeight = dp(40)
+            setPadding(dp(16), 0, dp(16), 0)
+            background = getDrawable(R.drawable.button_secondary)
+            contentDescription = getString(R.string.look_options_for, getString(look.name))
+            isClickable = true
+            setOnClickListener { openSkinSettings(look.style) }
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                .apply { leftMargin = dp(12) }
+        })
         return card
     }
 
@@ -147,13 +168,13 @@ class SkinInfoActivity : Activity() {
         finish()
     }
 
-    /** Opens Poweramp's theme settings scrolled to Sparrow's options. */
-    private fun openSkinSettings() {
+    /** Opens Poweramp's skin options for the given Sparrow skin entry. */
+    private fun openSkinSettings(styleId: Int) {
         val intent = Intent(Intent.ACTION_MAIN)
             .setClassName(POWERAMP_PACKAGE, "$POWERAMP_PACKAGE.SettingsActivity")
             .putExtra("open", "theme")
             .putExtra("theme_pak", packageName)
-            .putExtra("theme_id", R.style.Sparrow)
+            .putExtra("theme_id", styleId)
         // Poweramp requires startActivityForResult for open=theme
         @Suppress("DEPRECATION")
         startActivityForResult(intent, 1)

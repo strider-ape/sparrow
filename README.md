@@ -39,7 +39,8 @@ the bottom of the player (its Background Gradient setting); turn that off for Po
 Sparrow's options are in Poweramp's skin settings, on one page per part of the player, with small previews for the
 progress bar, volume and lyrics styles. They take effect once the skin is verified; until then Poweramp uses the
 defaults, marked in bold. "Match the look" lets each look pick its own cover, font, progress bar and volume style. Each look
-keeps its own options, as Poweramp saves them per skin.
+keeps its own options, as Poweramp saves them per skin, so change them on the look you use: its **Options** button in the
+Sparrow app, or its Skin Settings in Poweramp's skin list.
 
 | Page | Option | Choices |
 |---|---|---|

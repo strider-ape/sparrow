@@ -79,20 +79,10 @@
 			android:layout_marginTop="16dp"
 			android:orientation="vertical" />
 
-		<Button
-			android:id="@+id/settings_button"
-			style="@style/InfoButton"
-			android:layout_marginHorizontal="0dp"
-			android:layout_marginTop="24dp"
-			android:background="@drawable/button_secondary"
-			android:fontFamily="@font/instrument_sans"
-			android:text="@string/open_settings"
-			android:textColor="@color/info_text" />
-
 		<TextView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:layout_marginTop="10dp"
+			android:layout_marginTop="14dp"
 			android:fontFamily="@font/instrument_sans"
 			android:gravity="center"
 			android:text="@string/settings_note"

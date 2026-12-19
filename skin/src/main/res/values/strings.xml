@@ -157,7 +157,8 @@
 	<string name="looks_subtitle">Tap one to apply it in Poweramp. Each look is also in Poweramp\'s skin list.</string>
 	<string name="look_light">Sparrow Light</string>
 	<string name="look_light_description">Bright, with a soft color from the cover</string>
-	<string name="settings_note">Skin options take effect once Poweramp verifies Sparrow. Until then, pick a look above.</string>
+	<string name="settings_note">Each look keeps its own options: change them with Options on the look you use. Options take effect once Poweramp verifies Sparrow.</string>
 	<string name="status_no_poweramp">Poweramp is not installed.</string>
-	<string name="open_settings">Skin settings</string>
+	<string name="look_options">Options</string>
+	<string name="look_options_for">Options for %1$s</string>
 </resources>
