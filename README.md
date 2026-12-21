@@ -52,7 +52,7 @@ Sparrow app, or its Skin Settings in Poweramp's skin list.
 | | Buttons on cover (rating, lyrics, menu) | Shown, **Hidden** |
 | | More button (Clean layout) | Hidden, **By the title** |
 | | Quick buttons (visualizer, timer, repeat, shuffle) | Shown, **Hidden** |
-| Progress bar | Style | **Pill** (a thick soft bar, thumb only while touched), Expressive (a tall track with a slim handle) |
+| Progress bar | Style | **Pill** (a thick soft bar that grows while you slide, no knob), Expressive (a tall track with a slim handle) |
 | Playback buttons | Backgrounds | Shown (circles behind the controls), **Hidden** |
 | Volume slider | Volume slider | Hidden, **Shown** |
 | | Style | **Minimal**, Expressive |

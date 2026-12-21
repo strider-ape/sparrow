@@ -107,7 +107,7 @@
 	<string name="opt_style_pill">Pill</string>
 	<string name="opt_style_expressive">Expressive</string>
 	<string name="opt_style_minimal">Minimal</string>
-	<string name="opt_progress_pill_summary">Thick soft bar, thumb only while touched</string>
+	<string name="opt_progress_pill_summary">Thick soft bar that grows while you slide, no knob</string>
 	<string name="opt_progress_expressive_summary">Tall track with a slim handle</string>
 	<string name="opt_volume_minimal_summary">Fill only, a dot while you drag</string>
 	<string name="opt_volume_expressive_summary">Tall track with a slim handle</string>

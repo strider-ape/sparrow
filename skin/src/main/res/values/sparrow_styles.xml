@@ -167,7 +167,7 @@
 		<!-- No grey pressed band behind the bar (Poweramp's ripple_seekbar_bg): the thumbs react to touch instead -->
 		<item name="android:background">@null</item>
 	</style>
-	<!-- The thumb is hidden until touched, so no split (it would leave a gap at the end of the fill) -->
+	<!-- The thumb is never drawn, so no split (it would leave a gap at the end of the fill) -->
 	<style name="Sparrow_PlainSeekbar_Pill" parent="Sparrow_PlainSeekbar">
 		<item name="android:progressDrawable">@drawable/sparrow_seekbar_pill</item>
 		<item name="android:thumb">@drawable/sparrow_seekbar_pill_thumb</item>

@@ -7,6 +7,7 @@
     song text is larger than before; slide it to 100% for the old size.
   - **Custom roundness:** sliders for the player cover, covers in lists and covers in grids. Off by default, so each
     look keeps its own corners.
+- The Pill progress bar no longer shows a round knob while you slide; the bar just grows under your finger.
 
 ## 0.3.0
 
