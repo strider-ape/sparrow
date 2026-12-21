@@ -49,7 +49,14 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
 - Sparrow always uses the Plain seekbar. Its large controls derive from `PlainSeekbar_Alt_*` styles, which would squeeze
   the wave seekbar and hide its skip buttons, so the Wave and Static seekbars were dropped rather than routed around.
 - `dependency="<key>"` did **not** switch an option off when the referenced option had its empty choice (tested with
-  defaults on an unverified skin), so don't rely on it.
+  defaults on an unverified skin), so don't rely on it. It does work with a plain on/off `<option>` switch: the sliders
+  of Custom roundness are greyed out while the switch is off.
+- **Slider options** (`<seekbar>`, build 866+) can only feed `textSizeMultiplierPref` and the `corners_aa_*` attributes
+  (plus a few cover-carousel values). Corners take the slider's id directly (`@id/sparrow_corners_player`, value in dp,
+  `floatScale="1"`); Custom roundness binds them in an overlay only while its switch is on, so the looks keep their own
+  corners by default. Text size is a float (`floatScale="100"`, 1.0 = normal) set on the `Sparrow_Font_*` list text
+  styles, so it does nothing with the System font, and it scales the player's title and artist too (Poweramp uses the
+  same text styles there, with a scale). Rows keep their height, so 130% still fits.
 - The Classic layout was dropped: it overlays the title on the cover and runs the seekbar into the volume slider.
 - Poweramp's `overlap_plain_seekbar` resolves to `ActivityTheme_Whitepro_PlainSeekbar` or, inside the Clean layout
   overlay, `..._PlainSeekbar_Alt`, and it sets the button styles directly, so Sparrow can't extend it with one style.

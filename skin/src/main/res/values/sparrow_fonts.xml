@@ -116,17 +116,17 @@
 	<style name="Sparrow_Font_DialogToastLine2_Text" parent="com.maxmpz.audioplayer:style/DialogToastLine2_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_DialogToastLineOnly1_Text" parent="com.maxmpz.audioplayer:style/DialogToastLineOnly1_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_ItemTrackCatImage_Text" parent="com.maxmpz.audioplayer:style/ItemTrackCatImage_Text"><item name="android:fontFamily">?sparrowFont</item></style>
-	<style name="Sparrow_Font_ItemTrackTitle_Text" parent="com.maxmpz.audioplayer:style/ItemTrackTitle_Text"><item name="android:fontFamily">?sparrowTitleFont</item></style>
-	<style name="Sparrow_Font_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:style/ItemTrackLine2_Text"><item name="android:fontFamily">?sparrowFont</item></style>
-	<style name="Sparrow_Font_ItemTrackMeta_Text" parent="com.maxmpz.audioplayer:style/ItemTrackMeta_Text"><item name="android:fontFamily">?sparrowFont</item></style>
+	<style name="Sparrow_Font_ItemTrackTitle_Text" parent="com.maxmpz.audioplayer:style/ItemTrackTitle_Text"><item name="android:fontFamily">?sparrowTitleFont</item><item name="com.maxmpz.audioplayer:textSizeMultiplierPref">@id/sparrow_list_text_size</item></style>
+	<style name="Sparrow_Font_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:style/ItemTrackLine2_Text"><item name="android:fontFamily">?sparrowFont</item><item name="com.maxmpz.audioplayer:textSizeMultiplierPref">@id/sparrow_list_text_size</item></style>
+	<style name="Sparrow_Font_ItemTrackMeta_Text" parent="com.maxmpz.audioplayer:style/ItemTrackMeta_Text"><item name="android:fontFamily">?sparrowFont</item><item name="com.maxmpz.audioplayer:textSizeMultiplierPref">@id/sparrow_list_text_size</item></style>
 	<style name="Sparrow_Font_ItemAALEDecorText_Text" parent="com.maxmpz.audioplayer:style/ItemAALEDecorText_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_ItemMiniplayerPrevNextDecorText_Text" parent="com.maxmpz.audioplayer:style/ItemMiniplayerPrevNextDecorText_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_SeparatorWithButton_Text" parent="com.maxmpz.audioplayer:style/SeparatorWithButton_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_BlackButton_Text" parent="com.maxmpz.audioplayer:style/BlackButton_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_WhiteButton_Text" parent="com.maxmpz.audioplayer:style/WhiteButton_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_WhiteStrokedListHeaderButton_Text" parent="com.maxmpz.audioplayer:style/WhiteStrokedListHeaderButton_Text"><item name="android:fontFamily">?sparrowFont</item></style>
-	<style name="Sparrow_Font_ItemTextTitle_Text" parent="com.maxmpz.audioplayer:style/ItemTextTitle_Text"><item name="android:fontFamily">?sparrowFont</item></style>
-	<style name="Sparrow_Font_ItemTextLine2_Text" parent="com.maxmpz.audioplayer:style/ItemTextLine2_Text"><item name="android:fontFamily">?sparrowFont</item></style>
+	<style name="Sparrow_Font_ItemTextTitle_Text" parent="com.maxmpz.audioplayer:style/ItemTextTitle_Text"><item name="android:fontFamily">?sparrowFont</item><item name="com.maxmpz.audioplayer:textSizeMultiplierPref">@id/sparrow_list_text_size</item></style>
+	<style name="Sparrow_Font_ItemTextLine2_Text" parent="com.maxmpz.audioplayer:style/ItemTextLine2_Text"><item name="android:fontFamily">?sparrowFont</item><item name="com.maxmpz.audioplayer:textSizeMultiplierPref">@id/sparrow_list_text_size</item></style>
 	<style name="Sparrow_Font_ItemEmptyListText_Text" parent="com.maxmpz.audioplayer:style/ItemEmptyListText_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_ItemMiniplayerTitle_Text" parent="com.maxmpz.audioplayer:ItemGenericTitle_Text"><item name="android:fontFamily">?sparrowFont</item></style>
 	<style name="Sparrow_Font_ItemMiniplayerLine2_Text" parent="com.maxmpz.audioplayer:style/ItemGenericLine2_Text"><item name="android:fontFamily">?sparrowFont</item></style>

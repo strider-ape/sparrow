@@ -23,7 +23,7 @@ Effort: **S** = an hour or two, **M** = a session, **L** = several sessions.
 | **Screen-size aware spacing** | The seekbar/controls layout uses fixed dp padding tuned for a ~915dp tall phone; short phones may crowd | Add `values-h700dp`, `values-h800dp` dimens for the padding and button offset in `Sparrow_Option_SeekbarTop`, and test with `adb shell wm size` | M |
 | **Larger title without clipping** | Scaling the title (`Alt_ItemTrackTitle_scene_aa_scale`) clips long titles, so it was reverted | Override the title `TextAppearance` size for the main scene only (needs a scene-specific text style), or use autosize if Poweramp's FastTextView supports it | M |
 | **Cover shadow and size option** | A slightly smaller cover with a soft shadow gives more air | `corners_aa_scene_aa` plus AA bounds styles (`TopAABounds`, `Alt_TopAABounds`); shadow via elevation if supported | M |
-| **Edge-to-edge "blended" cover** | Very immersive; the cover melts into the background | Poweramp build 1035+ only. Expose `overlap_blended_layout` as an option with a `minSdk`-style build note; see `styles-blended.xml` | S |
+| ~~**Edge-to-edge "blended" cover**~~ | Done: the Cover option's Blended choice and the Blend look | | S |
 | ~~**Lyrics view polish**~~ | Done: the Lyrics option (Spotlight by default) and a calm cover-color lyrics background | Possible follow-up: unsynced lyrics styling | S |
 
 ## Color
@@ -41,11 +41,11 @@ Effort: **S** = an hour or two, **M** = a session, **L** = several sessions.
 | Item | Why | How | Effort |
 |---|---|---|---|
 | **Quieter list headers** | Header buttons (shuffle, play, search, SELECT, more) still feel heavy | `ItemTextHeader*Button` and `ItemHeader*Button` styles; consider icon-only buttons with no ring, or one pill holding several buttons | M |
-| **Spacious song rows** | More breathing room, clearer hierarchy | `ItemTrack*` paddings and `ItemTrackTitle_Text` / `ItemTrackLine2_Text` / `ItemTrackMeta_Text` sizes; option Compact / Comfortable | M |
-| **Album and artist grids** | Big covers make browsing a pleasure | Grid substyles (`*_ListSubstyle_grid*`), `corners_aa_*_grid`, label placement under covers without backgrounds | L |
+| ~~**Spacious song rows**~~ | Dropped: Sparrow's rows already have room, and Poweramp's List Options > View As lets people pick List, compact, small or 1 line per list | Row height comes from each layout's list substyle (`itemSize*`), set in four `*_TopListWidget` styles | M |
+| ~~**Album and artist grids**~~ | Already there: with the Clean layout, Albums shows a two-column grid with big covers and labels under them, no backgrounds; View As offers smaller grids | Possible follow-up: grid label fonts and spacing | L |
 | ~~**Library category icons**~~ | Done: Phosphor line icons in soft circles via the 21 category theme attributes (`all_songs`, `albums`, ...), part of the Icons option | Possible follow-up: the small `micro_*` category icons used in some list headers | S |
-| **Corner radius sliders** | Users love tuning roundness | `seekbar` options bound to `corners_aa_scene_aa`, `corners_aa_tracks`, `corners_aa_albums` (the sample's "Dynamic Corners" shows how) | S |
-| **Text size slider** | Accessibility and taste | `seekbar` option with `textSizeMultiplierPref` on the main text styles | S |
+| ~~**Corner radius sliders**~~ | Done: Custom roundness on the Size and shape page (player cover, lists, grids) | | S |
+| ~~**Text size slider**~~ | Done: Text size of songs, 85-130% | Possible follow-up: also scale it with the System font (needs Sparrow text styles without a font) | S |
 
 ## Other screens
 

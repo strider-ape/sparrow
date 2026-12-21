@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New **Size and shape** page in the options:
+  - **Text size of songs:** 85% to 130% for titles and artists, in lists and on the player.
+  - **Custom roundness:** sliders for the player cover, covers in lists and covers in grids. Off by default, so each
+    look keeps its own corners.
+
 ## 0.3.0
 
 ### Fewer, better options

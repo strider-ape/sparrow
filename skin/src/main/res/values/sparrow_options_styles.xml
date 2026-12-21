@@ -348,4 +348,20 @@
 		<item name="sparrowVolumeSlider">@style/Sparrow_Volume_Minimal</item>
 	</style>
 
+
+	<!-- Custom roundness: the corner attributes take the value of the Size and shape sliders (dp, build 866+) instead of
+	     the look's -->
+	<style name="Sparrow_Option_CustomCorners">
+		<item name="com.maxmpz.audioplayer:corners_aa_scene_aa">@id/sparrow_corners_player</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_tracks">@id/sparrow_corners_library</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_albums">@id/sparrow_corners_library</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_other">@id/sparrow_corners_library</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_tracks_small">@id/sparrow_corners_library</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_tracks_grid">@id/sparrow_corners_grid</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_albums_grid">@id/sparrow_corners_grid</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_other_grid">@id/sparrow_corners_grid</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_tracks_grid_zoomed">@id/sparrow_corners_grid</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_albums_grid_zoomed">@id/sparrow_corners_grid</item>
+		<item name="com.maxmpz.audioplayer:corners_aa_other_grid_zoomed">@id/sparrow_corners_grid</item>
+	</style>
 </resources>

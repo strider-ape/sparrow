@@ -348,6 +348,79 @@
 		</multiSwitch>
 	</page>
 
+	<!-- Sliders need Poweramp build 866+. Custom roundness is a switch, as the sample skin does: its sliders then
+	     replace the look's corners, and with it off each look keeps its own (Pop round, Paper square). -->
+	<page
+		name="@string/page_shape"
+		summary="@string/page_shape_summary"
+		icon="@drawable/sparrow_page_shape"
+		iconTint="default"
+	>
+		<seekbar
+			key="list_text_size"
+			id="@+id/sparrow_list_text_size"
+			name="@string/opt_list_text_size"
+			summary="@string/opt_percent"
+			floatScale="100"
+			scale="1"
+			defaultValue="100"
+			min="85"
+			max="130"
+			step="5"
+			snapTo="100"
+			ticks="true"
+			leftLabel="@string/opt_smaller"
+			centerLabel="@string/opt_normal_size"
+			rightLabel="@string/opt_larger"
+		/>
+
+		<option
+			key="custom_corners"
+			name="@string/opt_custom_corners"
+			summary="@string/opt_custom_corners_summary"
+			overlapStyle="@style/Sparrow_Option_CustomCorners"
+		/>
+		<seekbar
+			key="corners_player"
+			id="@+id/sparrow_corners_player"
+			dependency="custom_corners"
+			name="@string/opt_corners_player"
+			summary="@string/opt_dp"
+			floatScale="1"
+			scale="1"
+			defaultValue="16"
+			min="0"
+			max="48"
+			step="2"
+		/>
+		<seekbar
+			key="corners_library"
+			id="@+id/sparrow_corners_library"
+			dependency="custom_corners"
+			name="@string/opt_corners_library"
+			summary="@string/opt_dp"
+			floatScale="1"
+			scale="1"
+			defaultValue="8"
+			min="0"
+			max="28"
+			step="2"
+		/>
+		<seekbar
+			key="corners_grid"
+			id="@+id/sparrow_corners_grid"
+			dependency="custom_corners"
+			name="@string/opt_corners_grid"
+			summary="@string/opt_dp"
+			floatScale="1"
+			scale="1"
+			defaultValue="12"
+			min="0"
+			max="40"
+			step="2"
+		/>
+	</page>
+
 	<page
 		name="@string/page_fonts"
 		summary="@string/page_fonts_summary"
