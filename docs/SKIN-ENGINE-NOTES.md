@@ -56,7 +56,8 @@ git clone --depth 1 https://github.com/maxmpz/powerampapi.git ../powerampapi
   `floatScale="1"`); Custom roundness binds them in an overlay only while its switch is on, so the looks keep their own
   corners by default. Text size is a float (`floatScale="100"`, 1.0 = normal) set on the `Sparrow_Font_*` list text
   styles, so it does nothing with the System font, and it scales the player's title and artist too (Poweramp uses the
-  same text styles there, with a scale). Rows keep their height, so 130% still fits.
+  same text styles there, with a scale). Rows keep their height, so 130%, the default, still fits; on the player
+  a long artist line scrolls at 130%.
 - The Classic layout was dropped: it overlays the title on the cover and runs the seekbar into the volume slider.
 - Poweramp's `overlap_plain_seekbar` resolves to `ActivityTheme_Whitepro_PlainSeekbar` or, inside the Clean layout
   overlay, `..._PlainSeekbar_Alt`, and it sets the button styles directly, so Sparrow can't extend it with one style.

@@ -58,7 +58,7 @@ Sparrow app, or its Skin Settings in Poweramp's skin list.
 | | Style | **Minimal**, Expressive |
 | Nav bar and icons | Nav bar | Solid, **Glass** (wallpaper-tinted floating pill on every screen, glow behind the current tab) |
 | | Icons (nav bar, Library) | Poweramp, **Phosphor** |
-| Size and shape | Text size of songs (titles and artists in lists and on the player) | 85% to 130%, **100%** |
+| Size and shape | Text size of songs (titles and artists in lists and on the player) | 85% to **130%** (the default) |
 | | Custom roundness | **Off** (each look keeps its own corners), On: sliders for the player cover, covers in lists and covers in grids |
 | Fonts | Font | **Match the look** (Sparrow: Instrument Sans), Instrument Sans, Plus Jakarta Sans, Inter, System |
 | | Dot-matrix font | **Off**, Times and format |

@@ -363,7 +363,7 @@
 			summary="@string/opt_percent"
 			floatScale="100"
 			scale="1"
-			defaultValue="100"
+			defaultValue="130"
 			min="85"
 			max="130"
 			step="5"
